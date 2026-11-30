@@ -19,10 +19,13 @@ La demo no guarda contraseñas ni usa una base de datos propia. El token no se m
 ## Configurar Auth0
 
 1. En el [panel de Auth0](https://manage.auth0.com/dashboard/), crea una aplicación de tipo **Single Page Application**.
-2. En los ajustes de la aplicación, añade `http://localhost:5173` a **Allowed Callback URLs**, **Allowed Logout URLs** y **Allowed Web Origins**. La callback devuelve el navegador tras el login y el origen permite renovar la sesión en la SPA.
+2. En los ajustes de la aplicación, añade `http://127.0.0.1:5173` y `http://localhost:5173` a **Allowed Callback URLs**, **Allowed Logout URLs** y **Allowed Web Origins**, separados por comas. La URL debe coincidir exactamente con la dirección desde la que abres la demo; Vite la sirve en `127.0.0.1` por defecto. Guarda los cambios.
 3. En **Authentication → Database**, crea o selecciona una conexión de base de datos y permite los registros. En la pestaña **Applications** de esa conexión, activa la SPA creada. Universal Login usa esta conexión para crear las cuentas.
 4. En **APIs**, crea una API con algoritmo de firma **RS256**. El identificador que elijas será la audiencia del access token; esta demo no necesita scopes personalizados.
+   En **Settings → Application Access Policy**, configura **User-Delegated Access** como **Per-app authorization**. En **Application Access**, busca la SPA, pulsa **Edit**, concede **User-Delegated Access** y guarda. Este permiso permite que esa aplicación solicite tokens para la API sin abrir el acceso a todas las aplicaciones del tenant.
 5. Copia el **Domain** y **Client ID** de la aplicación y el **Identifier** de la API a `.env`, según la tabla siguiente.
+
+Si Auth0 devuelve `Client is not authorized to access resource server`, comprueba el paso 4 y que el **Identifier** de la API coincide exactamente con `VITE_AUTH0_AUDIENCE` y `AUTH0_AUDIENCE`.
 
 | Variable | Valor |
 | --- | --- |
